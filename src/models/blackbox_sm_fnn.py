@@ -1,10 +1,20 @@
-from entmoot.benchmarks import BenchmarkFunction
-from entmoot.space.space import Integer
+try:
+    from entmoot.benchmarks import BenchmarkFunction
+    from entmoot.space.space import Integer
+    _ENTMOOT_BASE = BenchmarkFunction
+except ImportError:
+    _ENTMOOT_BASE = object
+
+    class Integer:
+        def __init__(self, low=0, high=1):
+            self.low = low
+            self.high = high
+
 from src.models.ordinal_classifier_fnn import *
 import torch
 
 
-class SurrogateModelFNN(BenchmarkFunction):
+class SurrogateModelFNN(_ENTMOOT_BASE):
     """ Black-box function that is used for evaluation in ENTMOOT optimization. """
 
     def __init__(self):

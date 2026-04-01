@@ -1,4 +1,8 @@
-import os, sys, torch, pickle5
+import os, sys, torch
+try:
+    import pickle5
+except ImportError:
+    import pickle as pickle5
 from datetime import datetime
 from pathlib import Path
 import numpy as np

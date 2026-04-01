@@ -69,8 +69,9 @@ def get_local_style_attributes(file):
 def _get_local_style_attributes(file):
     try:
         _, attributes = parse_svg(file)
-    except:
+    except Exception:
         print(f'{file}: Attributes not defined.')
+        return
     for i, attr in enumerate(attributes):
         animation_id = attr['animation_id']
         class_ = ''
@@ -242,7 +243,7 @@ def _get_group_animation_id_matching(file):
             href = symbol[i].getAttribute('id')
             animation_id = symbol[i].getElementsByTagName('path')[0].getAttribute('animation_id')
             yield dict(filename=file.split('.svg')[0], href=href, animation_id=animation_id)
-    except:
+    except (IndexError, KeyError):
         defs = doc.getElementsByTagName('defs')
         for i, _ in enumerate(defs):
             href = defs[i].getElementsByTagName('symbol')[0].getAttribute('id')

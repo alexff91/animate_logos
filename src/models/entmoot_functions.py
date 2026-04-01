@@ -1,4 +1,11 @@
-from entmoot.optimizer.optimizer import Optimizer
+try:
+    from entmoot.optimizer.optimizer import Optimizer
+    from entmoot.space.space import Space
+    from entmoot.optimizer.gurobi_utils import get_core_gurobi_model
+except ImportError:
+    Optimizer = None
+    Space = None
+    get_core_gurobi_model = None
 
 import copy
 import inspect
@@ -7,8 +14,6 @@ import pickle
 import time
 import pandas as pd
 from src.models.blackbox_sm_fnn import *
-from entmoot.space.space import Space
-from entmoot.optimizer.gurobi_utils import get_core_gurobi_model
 
 try:
     from collections.abc import Iterable

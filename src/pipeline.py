@@ -1,6 +1,9 @@
 from xml.dom import minidom
 
-import pickle5
+try:
+    import pickle5
+except ImportError:
+    import pickle as pickle5
 from PIL import ImageColor
 from svgpathtools import svg2paths
 from src.animations import *
@@ -71,12 +74,12 @@ class Logo:
 
         if (model == 'opt') | (model == 'all'):
             entmoot_animations = Logo._create_animation_entmoot(df)
-            svg_animations = svg_animations.append(entmoot_animations)
+            svg_animations = pd.concat([svg_animations, entmoot_animations], ignore_index=True)
             svg_animations = svg_animations.fillna('entmoot')
 
         if (model == 'ga') | (model == 'all'):
             ga_animations = Logo._create_animation_ga(df)
-            svg_animations = svg_animations.append(ga_animations)
+            svg_animations = pd.concat([svg_animations, ga_animations], ignore_index=True)
             svg_animations = svg_animations.fillna('ga')
 
         for i, row in svg_animations.iterrows():
@@ -152,7 +155,7 @@ class Logo:
                 x = float(width)
                 y = float(height)
                 check = True
-            except:
+            except (ValueError, IndexError):
                 check = False
             if not check:
                 # get bounding box of svg

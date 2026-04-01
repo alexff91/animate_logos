@@ -75,7 +75,7 @@ def get_svg_bbox(file):
                 ymin_svg = ymin
             if ymax > ymax_svg:
                 ymax_svg = ymax
-        except:
+        except Exception:
             pass
 
     return xmin_svg, xmax_svg, ymin_svg, ymax_svg
@@ -161,7 +161,7 @@ def get_bbox_of_multiple_paths(file, animation_ids):
                     ymin_paths = ymin
                 if ymax > ymax_paths:
                     ymax_paths = ymax
-            except:
+            except Exception:
                 pass
 
     return xmin_paths, xmax_paths, ymin_paths, ymax_paths

@@ -180,14 +180,14 @@ def crossover(agents, num_agents):
         genes1_unflat = []
         index = 0
         for shape in shapes:
-            shape_flat = np.product(shape)
+            shape_flat = np.prod(shape)
             genes1_unflat.append(genes_child1_flat[index: (index + shape_flat)].reshape(shape))
             index += shape_flat
 
         genes2_unflat = []
         index = 0
         for shape in shapes:
-            shape_flat = np.product(shape)
+            shape_flat = np.prod(shape)
             genes2_unflat.append(genes_child2_flat[index: (index + shape_flat)].reshape(shape))
             index += shape_flat
 

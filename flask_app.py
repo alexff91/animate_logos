@@ -11,9 +11,12 @@ from src.pipeline import Logo
 
 UPLOAD_FOLDER = 'data/uploads'
 ALLOWED_EXTENSIONS = {'svg'}
+MAX_CONTENT_LENGTH = 5 * 1024 * 1024  # 5 MB
 
 app = Flask(__name__)
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+app.config['MAX_CONTENT_LENGTH'] = MAX_CONTENT_LENGTH
+app.secret_key = os.environ.get('SECRET_KEY', 'dev-secret-key')
 
 
 def allowed_file(filename):
@@ -56,7 +59,8 @@ def index():
                 return render_template('show.html', filename=filename,
                                        animation_filename_genetic=animation_filename_genetic,
                                        animation_filename_entmoot=animation_filename_entmoot)
-            except:
+            except Exception as e:
+                flash(f'Error processing SVG: {e}')
                 return redirect(request.url)
     return render_template('index.html')
 
@@ -67,23 +71,12 @@ def uploaded_file(filename):
                                filename)
 
 
-@app.route('/data/uploads/<animation_filename_genetic>')
-def animated_svg_genetic(animation_filename_genetic):
-    return send_from_directory(app.config['UPLOAD_FOLDER'],
-                               animation_filename_genetic)
-
-
-@app.route('/data/uploads/<animation_filename_entmoot>')
-def animated_svg_entmoot(animation_filename_entmoot):
-    return send_from_directory(app.config['UPLOAD_FOLDER'],
-                               animation_filename_entmoot)
-
 
 @app.route('/redirect_button')
 def redirect_button():
     return redirect(url_for('index', _anchor='upload_svg_logo'))
 
 
-if __name__ == '__index__':
+if __name__ == '__main__':
     app.debug = True
     app.run()
